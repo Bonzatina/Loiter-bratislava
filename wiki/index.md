@@ -273,6 +273,18 @@
 | `tabula-agaty-pamepocha-2026` | https://pam.epocha.sk/pamatniky-bratislava/stare-mesto/agatha-toott-borlobaschin-t-24-5-1602-hurbanovo-nam | Pam.epocha: памятная доска Агате Тоотовой Борлобашиновой |
 | `tabula-agaty-dnes24-2019` | https://bratislava.dnes24.sk/na-hurbanovo-namestie-sa-vratila-pamatna-tabula-venovana-spomienke-na-prvu-upalenu-carodejnicu-335735 | Dnes24: возвращение доски на Гурбанову площадь (12.7.2019) |
 | `mlada-garda-register-architektury-2026` | https://register-architektury.sk/sk/objekt/259-internat-mlada-garda | Register architektúry: интернат «Млада гарда» |
+| `fontana-bvs-umeniemesta-2026` | https://umeniemesta.sk/diela/recOU2KcDDxrterdN | Umenie mesta: фонтан Леттриха у BVS на Прешовской |
+| `vesmir-umeniemesta-2026` | https://umeniemesta.sk/diela/recCXV3DcDapWQMu6 | Umenie mesta: «Космос» Снопека и Светко на Рачианском мыте |
+| `slncovy-kon-umeniemesta-2026` | https://umeniemesta.sk/diela/receezvEhjlvQVK85 | Umenie mesta: «Солнечный конь» Тризуляка на Рачианском мыте |
+| `hirosima-umeniemesta-2026` | https://umeniemesta.sk/diela/recgmDO5kzdd8XBCf | Umenie mesta: «Хиросима» Бартфая — история перемещений |
+| `piesen-o-mieri-umeniemesta-2026` | https://umeniemesta.sk/diela/recwJYghkUDqG5Vx5 | Umenie mesta: «Песня о мире» Говорки |
+| `mozaikova-fontana-umeniemesta-2026` | https://umeniemesta.sk/diela/recjflaEABjlak3II | Umenie mesta: мозаичный фонтан Гандла на Резедовой |
+| `milenci-umeniemesta-2026` | https://umeniemesta.sk/diela/recHPRPBaU6eN16sO | Umenie mesta: «Влюблённые» Тризуляка на Дуловой площади |
+| `stefanik-umeniemesta-2026` | https://umeniemesta.sk/diela/recuMgS47Yu0U9WjU | Umenie mesta: памятник Штефанику — авторы 1938 и 2009, размеры, частная набережная |
+| `genocida-armenov-umeniemesta-2026` | https://umeniemesta.sk/diela/recj2wt6GBEyxTKse | Umenie mesta: хачкар — памятник жертвам геноцида армян на Тыршовой набережной |
+| `pomnik-janka-krala-umeniemesta-2026` | https://umeniemesta.sk/diela/rec7PRyAIFZiFz7e3 | Umenie mesta: памятник Янко Кралю Гибалы в Саду Янко Краля |
+| `bosorka-umeniemesta-2026` | https://umeniemesta.sk/diela/recI24Ea47txwQpFM | Umenie mesta: «Ведьма» Бартфая на Замковом холме |
+| `objekt-mladost-umeniemesta-2026` | https://umeniemesta.sk/diela/recNg0bU5v1Qc3a6T | Umenie mesta: «Объект» братьев Илавских у зала «Младость» — материалы, размеры, состояние, GPS |
 | `dazdovniky-umeniemesta-2026` | https://umeniemesta.sk/diela/recMfAsRpU51V51Q9 | Umenie mesta: башня для стрижей на Лимбовой — авторы, размеры, GPS |
 | `mlada-garda-stuba-2026` | https://www.stuba.sk/sk/diani-na-stu/prehlad-aktualit/mlada-garda-je-vynimocny-internat.html?page_id=11892 | STU: «Млада гарда — исключительный интернат»: хроника стройки, вместимость, жильцы |
 | `cvernovka-bratislavaden-2026` | https://bratislavaden.sk/z-fabriky-na-kulturne-srdce-mesta-bratislavska-cvernovka-je-dnes-kulture-centrum-pred-rokmi-takmer-zmizla-z-mapy-mesta/ | Bratislavaden: Цверновка — от фабрики к культурному сердцу города |
@@ -395,6 +407,10 @@
 | [[Obchodne-stredisko-Slimak|Торговый центр «Слимак»]] | 3-nove-mesto | Круглая «улитка» Матушика (1960–1964) |
 | [[Trznica|Тржница на Трнавском мыте]] | 3-nove-mesto | Стеклянный рынок Матушика (1983); концерты по выходным |
 | [[Sportova-hala-Pasienky|Спортивный зал Пасьенки]] | 2-ruzinov | Вантовая кровля-параболоид (1962), Хованец и Поштулка |
+| [[Milenci|«Влюблённые»]] | 2-ruzinov | Бронзовая пара Тризуляка (1962) в фонтане на Дуловой площади |
+| [[Fontana-BVS|Фонтан BVS]] | 2-ruzinov | Фонтан Леттриха (2011) со стальными спиралями у водопроводной компании |
+| [[Mozaikova-fontana-Rezedova|Мозаичный фонтан]] | 2-ruzinov | Чаша из пяти мозаичных лепестков Гандла (1978) у поликлиники на Резедовой |
+| [[Objekt-Mladost|Объект у зала «Младость»]] | 2-ruzinov | Бетонная пластика с глазурованной керамикой братьев Илавских (1986), спортивные мотивы; облицовка осыпается |
 | [[Krematorium|Крематорий и урновая роща]] | 4-lamac | Шедевр Милучкого (1969), нацпамятник с 2003 года |
 | [[Park-Andreja-Hlinku|Парк Андрея Глинки]] | 2-ruzinov | Вершина ландшафтной архитектуры Словакии (1978) |
 | [[Dom-Miluckeho|Дом Фердинанда Милучкого]] | 1-stare-mesto | Собственный дом архитектора (1975), Ревова 54 |
@@ -420,6 +436,8 @@
 | [[Divadlo-POH|Театр П. О. Гвездослава (DPOH)]] | 1-stare-mesto | Сцена внутри банка (Крамар, 1955), Лауринска |
 | [[Modry-kostolik|Голубой костёл]] | 1-stare-mesto | Сецессион Эдёна Лехнера (1909–1913), Безручова |
 | [[Sad-Janka-Krala|Сад Янко Краля]] | 5-petrzalka | Первый общественный парк Центральной Европы (1775–1776) |
+| [[Pomnik-Janka-Krala|Памятник Янко Кралю]] | 5-petrzalka | Беломраморная фигура Гибалы (1964), национальный памятник культуры |
+| [[Pamatnik-genocidy-Armenov|Памятник жертвам геноцида армян]] | 5-petrzalka | Туфовый хачкар из Армении (2006) у Тыршовой набережной |
 | [[Statny-obytny-dom|Дом на Вайнорской/Трнавской]] | 3-nove-mesto | Рондокубизм Шебора (1924); сожжён в 1945, восстановлен |
 | [[Park-obeti-Hraniciarov|Парк жертв границы]] | 5-petrzalka | Первая площадь сидлиска; мемориал жертвам железного занавеса (2024) |
 | [[Lodenica-Dunajcik|Лодочная станция «Дунайчик»]] | 5-petrzalka | Старейший гребной клуб Словакии (1924), Клокочова |
@@ -445,7 +463,7 @@
 | [[Lekaren-u-Salvatora|Аптека «У Сальватора»]] | 1-stare-mesto | Дом 1904 года со Спасителем Ригеле; одиссея иезуитского мобилиара 1727 года |
 | [[Amfiteater-Devin|Амфитеатр под градом Девин]] | 4-devin | «Народное театро» Третьего рейха; Всеславянский день 1945 |
 | [[Hrad-Devin|Град Девин]] | 4-devin | Руины над слиянием Моравы и Дуная: Dowina 864 года, Штур 1836, взрыв 1809 |
-| [[Pomnik-Stefanika|Памятник Штефанику]] | 1-stare-mesto | Генерал и легионерский лев у Eurovea; статуя Кафки 1938, «Tá mačka musí preč» |
+| [[Pomnik-Stefanika|Памятник Штефанику]] | 2-ruzinov | Генерал и легионерский лев у Eurovea; статуя Кафки 1938, «Tá mačka musí preč» |
 | [[Most-Apollo|Мост Аполло]] | 2-ruzinov | Стальная арка 2005 года в память рафинерии Apollo; бомбардировка 16.6.1944 |
 | [[Kaplnka-v-Starom-haji|Часовня Святого Креста в Старом гае]] | 5-petrzalka | Крест паводка 1809 года → часовня Гратцла 1909-го |
 | [[Pristavny-most|Приставной мост]] | 2-ruzinov | Двухэтажная рабочая лошадка: поезда внизу, D1 наверху; Мост героев Дуклы до 1993 |
@@ -516,9 +534,14 @@
 | [[Hlavna-stanica|Главный вокзал]] | 1-stare-mesto | Здание Фейглера-мл. (1871), лишённое декора в 1939–1941; «скленик» 1989 года |
 | [[Socha-Schone-Naciho|Статуя Шёне Наци]] | 1-stare-mesto | Алюминиевый джентльмен Мелиша (1997) у Рыбарской браны; цилиндр в приветствии |
 | [[Pamatna-tabula-Agaty|Памятная доска Агаты]] | 1-stare-mesto | Плита в мостовой Гурбановой площади: первая сожжённая «ведьма» города (1602) |
+| [[Bosorka|«Ведьма»]] | 1-stare-mesto | Бронзовая аллегория Бартфая (1989) с воронами и совой на террасе у храма святого Николая |
 | [[Internat-Mlada-Garda|Интернат «Млада гарда»]] | 3-nove-mesto | Соцреализм Беллуша (1953–1955): башня со сграффито, 2400 мест, 400-метровая дорожка |
 | [[Cvernovka|Цверновка (Cvernovka)]] | 2-ruzinov | Ниточная фабрика с 1902 года, культурный квартал 2000-х, снос под Zwirn; Pradiareň 1900 |
 | [[Nova-Cvernovka|Новая Цверновка (Nová Cvernovka)]] | 3-nove-mesto | 132 ателье, парк и сцена в бывшей химической школе на Рачианской |
+| [[Vesmir-Snopek|«Космос»]] | 3-nove-mesto | Бетонные стены Снопека и Светко (1967) с Сатурном, космонавтом и зодиаком; парк на Рачианском мыте |
+| [[Slncovy-kon|«Солнечный конь»]] | 3-nove-mesto | Алюминиевый всадник Тризуляка (1966–1967) на одной точке опоры; парк на Рачианском мыте |
+| [[Hirosima-Bartfay|«Хиросима»]] | 3-nove-mesto | Бронзовая антиядерная фигура Бартфая (1983/1989), перенесена сюда в 2000 году |
+| [[Piesen-o-mieri|«Песня о мире»]] | 3-nove-mesto | Медная девушка Говорки (1965), голубка украдена |
 | [[Veza-pre-dazdovniky|Башня для стрижей]] | 3-nove-mesto | Первая в Словакии гнездовая башня для стрижей (2015–2016): 120 будок на кольце, краудфандинг |
 | [[Metropol|Дом и кинотеатр «Метрополь»]] | 1-stare-mesto | «Метрополка» Тварожека (1927–1928): кино в подвале, кафе, квартиры; НКП с 1985, co-living с 2024 |
 | [[Kamenne-namestie|Каменная площадь]] | 1-stare-mesto | Рынок каменщиков → Stein Platz → Киевская → «чёрная дыра»; проект «Живая площадь» с 2016 |

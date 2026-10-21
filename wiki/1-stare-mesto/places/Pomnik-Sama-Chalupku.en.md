@@ -7,7 +7,7 @@ district: 1-stare-mesto
 coords: [48.15691, 17.12050]
 tags: [monument, bust, poet, literature, socialist-era, blumental]
 sources: [pomnik-chalupku-umeniemesta-2026]
-updated: 2026-07-20
+updated: 2026-10-21
 ---
 
 # Samo Chalupka Monument (Pomník Sama Chalupku)
@@ -18,9 +18,15 @@ The Samo Chalupka Monument (Pomník Sama Chalupku) stands in a small park at the
 
 Samo Chalupka was a Slovak Romantic poet and evangelical priest, younger brother of the playwright Ján Chalupka, a member of the Štúr generation's Tatrín society, co-author of the Memorandum of the Slovak Nation and co-founder of Matica slovenská; his heroic poem "Mor ho!" became a schoolbook classic. The monument lies within the Central City Area heritage zone; it is well preserved, only slightly weathered, and the park around it is undergoing revitalisation.
 
+## Practical Information
+
+- Address: corner of Legionárska and Radlinského
+- Access: outdoors, free
+
 ## See Also
 
 - [[1-stare-mesto|Staré Mesto]] — the monument's borough
 - [[Dom-postovych-zamestnancov|House of Postal Employees]] — the Rondocubist block across the street
 - [[Evanjelicky-kostol-Legionarska|Evangelical Church on Legionárska]] — the constructivist church of Chalupka's confession further down the street
 - [[Pomnik-Hviezdoslava|Hviezdoslav Monument]] — the city's principal poetic monument
+- [[Hirosima-Bartfay|«Hiroshima»]] — Bartfay's anti-war bronze across Šancová, in the park at Račianske mýto

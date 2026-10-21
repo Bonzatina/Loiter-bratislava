@@ -58,6 +58,7 @@ In a red field, a silver fortress: a crenellated wall with a gate and three emba
 - [[Mauzoleum-Chatama-Sofera|Chatam Sofer Mausoleum]] — the shrine by the tunnel on the site of the oldest Jewish cemetery (2002)
 - [[Dom-svateho-Martina|St Martin's Cathedral (Dóm sv. Martina)]] — the coronation church with crypts six metres underground
 - [[Chram-svateho-Mikulasa|Church of St Nicholas (Chrám sv. Mikuláša)]] — neglected 1661 Baroque on Mikulášska, awaiting its revival
+- [[Bosorka|«The Witch» (Bosorka)]] — Bartfay's bronze «girl with ravens» (1989) on the Castle Hill terrace
 - [[Budova-YMCA|YMCA Building (Budova YMCA)]] — continental Europe's first YMCA house, cradle of Slovak basketball
 - [[Obchodny-dom-Teta|TETA Department Store]] — the city's first department store (1929) and the legendary Teta grocery
 - [[Hviezdoslavovo-namestie|Hviezdoslav Square]] — the city's main promenade: from Promenadeplatz to today's corso
@@ -95,7 +96,6 @@ In a red field, a silver fortress: a crenellated wall with a gate and three emba
 - [[Cintorin-Slavicie-udolie|Slávičie údolie Cemetery]] — the city's largest: Dubček, Lasica, the Slovak pantheon
 - [[Socha-Imricha-Karvasa|Statue of Imrich Karvaš]] — Papčo's 13-ton granite before the National Bank: a banker against two totalitarianisms
 - [[Pamatnik-Kuciaka-a-Kusnirovej|Ján Kuciak & Martina Kušnírová Memorial]] — the memory of the 2018 murder that changed Slovakia
-- [[Pomnik-Stefanika|Štefánik Monument (pomník M. R. Štefánika)]] — the general and the legion lion by Eurovea; a saga since 1938
 - [[Kacacia-fontana|Duck Fountain (Kačacia fontána)]] — Kühmayer's boys and ducks (1914) with the water-sprite legend
 - [[Medicka-zahrada|Medical Garden (Medická záhrada)]] — the baroque garden of the Aspremont palace, now the centre's favourite park
 - [[Labutia-fontana|Swan Fountain (Labutia fontána)]] — Mikšík's four bronze swans (1986) at the heart of the Medical Garden

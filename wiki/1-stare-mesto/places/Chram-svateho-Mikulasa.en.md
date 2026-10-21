@@ -22,6 +22,7 @@ Still, there is good news: services have resumed — at least four a week, and o
 
 ## See Also
 
+- [[Bosorka|«The Witch»]] — Bartfay's sculpture on the terrace by the church
 - [[Dom-svateho-Martina|St Martin's Cathedral]] — a neighbour in the Podhradie
 - [[Muzeum-hodin|The Museum of Clocks]] — a block away, on Židovská
 - [[Zuckermandel]] and [[Vydrica]] — the vanished Podhradie all around

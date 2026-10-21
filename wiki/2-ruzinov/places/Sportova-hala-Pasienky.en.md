@@ -21,5 +21,6 @@ The elegant saddle-shaped silhouette made the hall an icon of the sports quarter
 ## See Also
 
 - [[Olympijske-muzeum|Slovak Olympic and Sports Museum]] — across the road, in the House of Sport
+- [[Objekt-Mladost|Object at the Mladosť Hall]] — the Ilavskýs' ceramic sculpture (1986) at the neighbouring hall
 - [[postwar-modernism|Post-war modernism]]
 - [[2-ruzinov|Ružinov]]

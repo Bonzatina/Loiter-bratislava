@@ -22,6 +22,11 @@ In a red field, a silver wall with two golden-roofed towers and a silver double 
 - [[Plynarenske-muzeum|Slovak Gas Museum (Slovenské plynárenské múzeum)]] — the history of the gas industry on the SPP campus
 - [[Strkovecke-jazero|Štrkovec Lake]] — the gravel-pit lake at the heart of Štrkovec, with Miklánek's camel
 - [[Sportova-hala-Pasienky|Pasienky Sports Hall]] — the 1962 cable roof at Štrkovec
+- [[Fontana-BVS|BVS Fountain (Fontána BVS)]] — Lettrich's spiral fountain (2011) at the water company on Prešovská
+- [[Mozaikova-fontana-Rezedova|Mosaic Fountain (Mozaiková fontána)]] — Gandl's five mosaic petals (1978) by the polyclinic on Rezedová
+- [[Objekt-Mladost|Object at the Mladosť Hall (Objekt)]] — the Ilavský brothers' concrete and glazed ceramic (1986), with handprints and balls
+- [[Pomnik-Stefanika|Štefánik Monument (pomník M. R. Štefánika)]] — the general and the legion lion by Eurovea; a saga since 1938
+- [[Milenci|«Lovers» (Milenci)]] — Trizuljak's bronze couple (1962) in the fountain on Dulovo námestie
 - [[Park-Andreja-Hlinku|Andrej Hlinka Park]] — Milučký's linear park through Trávniky
 - [[Fontana-pre-Zuzanu|Fountain for Zuzana]] — the 1985 film fountain in a Starý Ružinov courtyard
 - [[Socha-svateho-Ondreja|Statue of St Andrew]] — a baroque migrant from the old town (1942) in the park by Miletičova

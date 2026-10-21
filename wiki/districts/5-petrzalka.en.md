@@ -25,6 +25,8 @@ In a silver field, six trees — five small green ones and one large with a gold
 ## Objects
 
 - [[Sad-Janka-Krala|Janko Kráľ Park]] — Central Europe's first public park (1775–1776)
+- [[Pomnik-Janka-Krala|Janko Kráľ Monument (Pomník Janka Kráľa)]] — Gibala's white marble poet (1964) at the park's centre, a national monument
+- [[Pamatnik-genocidy-Armenov|Armenian Genocide Memorial]] — an orange tuff khachkar from Armenia (2006) by Tyršovo nábrežie
 - [[Petrzalske-bunkre|The Petržalka bunkers B-S 1–15]] — the First Republic's fortress line, museums in B-S 4, 6 and 8
 - [[Pavlacovy-dom|The gallery-access house on Röntgenova]] — Desider Quastler's social housing (1931)
 - [[Park-obeti-Hraniciarov|Park of the Border's Victims]] — the estate's first square and the memory of the [[iron-curtain|Iron Curtain]]

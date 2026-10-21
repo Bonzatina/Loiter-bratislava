@@ -28,6 +28,7 @@ A bronze relief in her memory was commissioned by the Uroboros society; the work
 
 ## See Also
 
+- [[Bosorka|«The Witch»]] — Bartfay's sculpture «rehabilitating» the burned witches
 - [[justice-in-presporok|Justice in Old Prešporok]] — executions, gallows sites and the town executioner
 - [[Michalska-veza|St Michael's Tower]] — the gate at whose moat Agáta was executed
 - [[Stara-radnica|Old Town Hall]] — the magistrate's court, prison and sentences
