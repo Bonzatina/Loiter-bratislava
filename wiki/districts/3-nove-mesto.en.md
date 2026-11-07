@@ -35,6 +35,7 @@ In a red field, a silver building with a central turret — the [[Stanica-konske
 - [[Zakladna-skola-Ceska|The schools on Česká and Budyšínska]] — Slovakia's first functionalist school complex (1928–1929)
 - [[Hotelova-akademia-Mikoviniho|Hotel Academy on Mikovíniho]] — Dedeček's pavilion school, the "Bratislava type" in embryo
 - The park at Račianske mýto and its sculptures of the 1960s–1980s: Snopek's [[Vesmir-Snopek|«Space» (Vesmír)]], Trizuljak's [[Slncovy-kon|«Sun Horse» (Slncový kôň)]], Hovorka's [[Piesen-o-mieri|«Song of Peace» (Pieseň o mieri)]] and Bartfay's [[Hirosima-Bartfay|«Hiroshima» (Hirošima)]]
+- [[Mur-Mierova-kolonia|The Mosaic Wall of Mierová kolónia (Múr)]] — the concrete fence of a works estate, covered by residents since 2014 with a mosaic of broken tiles
 - [[Veza-pre-dazdovniky|The Swift Tower (Veža pre dážďovníky)]] — Slovakia's first nesting tower for swifts, on Limbová street (2015–2016)
 
 ## Quarters

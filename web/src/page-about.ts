@@ -44,6 +44,8 @@ export function renderAboutPage(lang: 'ru' | 'en' = 'ru'): string {
     'pozsonyikifli.sk':   'Local-history journal about Bratislava',
     'divadelneprechadzky.theatre.sk': 'Theatre walks project of the Theatre Institute',
     'umeniemesta.sk':     'Database of art in public space',
+    'mur3.webnode.sk':    'Website of the documentary «Múr»',
+    'fluidumfilm.sk':     'Fluidum Film documentary studio',
     'bratislavastory.com': 'Blog of Bratislava city stories',
     'citylife.sk':        'Bratislava events guide',
     'vopz.sk':            'Open Parks and Gardens Weekend portal',
@@ -110,6 +112,8 @@ export function renderAboutPage(lang: 'ru' | 'en' = 'ru'): string {
     'pozsonyikifli.sk':   'Краеведческий журнал о Братиславе',
     'divadelneprechadzky.theatre.sk': 'Театральные прогулки Театрального института',
     'umeniemesta.sk':     'База данных искусства в общественном пространстве',
+    'mur3.webnode.sk':    'Сайт документального фильма «Múr»',
+    'fluidumfilm.sk':     'Документальная студия Fluidum Film',
     'bratislavastory.com': 'Блог городских историй Братиславы',
     'citylife.sk':        'Афиша событий Братиславы',
     'vopz.sk':            'Портал «Викенда открытых парков и садов»',
@@ -208,6 +212,8 @@ export function renderAboutPage(lang: 'ru' | 'en' = 'ru'): string {
     ${src('sme.sk')}
     ${src('pozsonyikifli.sk')}
     ${src('umeniemesta.sk')}
+    ${src('mur3.webnode.sk')}
+    ${src('fluidumfilm.sk')}
     ${src('bratislavastory.com')}
     ${src('citylife.sk')}
     ${src('vopz.sk')}

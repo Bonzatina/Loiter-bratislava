@@ -343,6 +343,9 @@
 | `lechner-skwiki-2026` | https://sk.wikipedia.org/wiki/Ödön_Lechner | Словацкая Википедия: Эдён Лехнер (1845–1914) — сецессион, работы в Венгрии и Братиславе |
 | `skola-ceska-asb-2026` | https://www.asb.sk/architektura/obecna-amestianska-skola-vbratislave | ASB: школы на Ческой — конкурс 1926, Сметана и Сейферт, план в форме Т, надстройка после войны |
 | `skola-ceska-zsceska-2026` | https://www.zsceska.sk/Pages/history.htm | Сайт школы на Ческой: хронология 1924–1930, «Юбилейные школы Масарика», визит Масарика 12.10.1930 |
+| `mur-webnode-2026` | https://mur3.webnode.sk/autorska-explikacia/ | Сайт фильма «Múr»: авторская экспликация, таймлапсы 2014–2016, творческая группа |
+| `mur-fluidumfilm-2026` | https://www.fluidumfilm.sk/l/mur-2017/ | Fluidum Film: «Múr» (2017) — съёмки 2013–2017, поддержка AVF |
+| `mierova-kolonia-skwiki-2026` | https://sk.wikipedia.org/wiki/Mierová_kolónia | Словацкая Википедия: Мировая колония — Карфик, «Вистра-колония», четыре улицы |
 | `tramin-archinfo-2026` | https://www.archinfo.sk/diela/obcianska-stavba/materska-skola-tramin.html | Archinfo: МШ «Трамин» — PANTOGRAPH, 2019–2024, 649 м², 88 мест, CLT и клеёная древесина |
 
 ## Городские части (mestské časti)
@@ -542,6 +545,7 @@
 | [[Slncovy-kon|«Солнечный конь»]] | 3-nove-mesto | Алюминиевый всадник Тризуляка (1966–1967) на одной точке опоры; парк на Рачианском мыте |
 | [[Hirosima-Bartfay|«Хиросима»]] | 3-nove-mesto | Бронзовая антиядерная фигура Бартфая (1983/1989), перенесена сюда в 2000 году |
 | [[Piesen-o-mieri|«Песня о мире»]] | 3-nove-mesto | Медная девушка Говорки (1965), голубка украдена |
+| [[Mur-Mierova-kolonia|Мозаичная стена Мировой колонии]] | 3-nove-mesto | Общинная мозаика из битой плитки на заводском заборе (с 2014), «Мастерская Гауди» Биндеровой; фильм «Múr» (2017) |
 | [[Veza-pre-dazdovniky|Башня для стрижей]] | 3-nove-mesto | Первая в Словакии гнездовая башня для стрижей (2015–2016): 120 будок на кольце, краудфандинг |
 | [[Metropol|Дом и кинотеатр «Метрополь»]] | 1-stare-mesto | «Метрополка» Тварожека (1927–1928): кино в подвале, кафе, квартиры; НКП с 1985, co-living с 2024 |
 | [[Kamenne-namestie|Каменная площадь]] | 1-stare-mesto | Рынок каменщиков → Stein Platz → Киевская → «чёрная дыра»; проект «Живая площадь» с 2016 |
