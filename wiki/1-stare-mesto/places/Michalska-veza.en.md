@@ -24,6 +24,7 @@ Before the gate, Michael's Bridge crosses the former moat, guarded by two pendan
 
 - [[Muzeum-mesta-Bratislavy|Bratislava City Museum]] — the tower's keeper
 - [[Stara-radnica|The Old Town Hall]] — the old town's other tower
+- [[Dom-sluzby-Bata|Baťa House of Services]] — 1931 functionalism whose outline was dictated by the view of the tower
 - [[Pamatna-tabula-Agaty|Agáta Memorial Plaque]] — the 1602 execution at the moat before this gate
 - [[justice-in-presporok|Justice in Old Prešporok]] — the gallows before the gate as a warning to all who entered
 - [[Mestske-hradby-Staromestska|City Walls on Staromestská]] — the longest surviving stretch of the same fortifications

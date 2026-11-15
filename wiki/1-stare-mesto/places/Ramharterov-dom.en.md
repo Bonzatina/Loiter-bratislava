@@ -22,5 +22,6 @@ Its most expressive feature is the rounded corner lightened with extensive glazi
 
 - [[Ludwig-Christian|Christian Ludwig]] — author of the design
 - [[Manderlak|Manderlák]] and the [[Obchodny-dom-Dunaj|Dunaj department store]] — his works nearby
+- [[Dom-sluzby-Bata|Baťa House of Services]] — Karfík's functionalism (1931) on the same square
 - [[functionalism|Functionalism]]
 - [[1-stare-mesto|Staré Mesto]]

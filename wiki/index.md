@@ -302,6 +302,8 @@
 | `paracelsus-pamepocha-2026` | https://pam.epocha.sk/pamatniky-bratislava/stare-mesto/paracelsus-von-hohenheim-1493-1541-ursulinska-ul | Pam.epocha: доска Парацельса — Фауст, Бехайм, описание рельефа |
 | `nova-budova-snd-bratislavaden-2026` | https://bratislavaden.sk/slovenske-narodne-divadlo-v-bratislave-pozna-kazdy-no-tieto-zaujimavosti-ste-o-novej-budove-mozno-nevedeli/ | Bratislavaden: новое здание СНТ — конкурс, стройка, цифры и художественные элементы |
 | `hlavne-namestie-bratislavaden-2026` | https://bratislavaden.sk/hlavne-namestie-v-bratislave-ukryva-pribehy-ktore-by-ste-necakali-najskor-popravy-potom-skryty-striptizovy-klub/ | Bratislavaden: Главная площадь — торг, фонтан Роланда, сквер 1884 года, ночная жизнь 1960-х |
+| `obchodna-hurbanovo-bratislavaden-2026` | https://bratislavaden.sk/obchodna-ulica-a-hurbanovo-namestie-kedysi-vyzerali-uplne-inak-co-vsetko-ste-tu-pred-sto-rokmi-mohli-najst/ | Bratislavaden: Обходна и Гурбанова площадь сто лет назад — Шёндорф, винарня «Шмидт-Гансль», приход Бати |
+| `dom-sluzby-bata-skwiki-2026` | https://sk.wikipedia.org/wiki/Dom_služieb_Baťa_(Bratislava) | Словацкая Википедия: Дом услуг «Батя» — Карфик, 1931, перестройки, продажа Европарламенту |
 | `roller-romanfecikgallery-2026` | https://romanfecikgallery.sk/kategoria-produktu/peter-roller/ | Galéria Romana Fecika: Петер Роллер — биография, образование, премии, выставки, работы |
 | `roller-petrogramy-webumenia-2026` | https://www.webumenia.sk/en/dielo/SVK:TMP.1133 | Web umenia: «Петрограммы» Роллера (2023) в собрании SNG — описание проекта |
 | `morovy-stlp-gib-2026` | https://www.gib-bratislava.eu/file/1682670 | GIB: чумной столб на Рыбной площади — история, описание, реставрация 2003–2007 |
@@ -457,7 +459,8 @@
 | [[Michalska-veza|Михальская башня]] | 1-stare-mesto | Единственные уцелевшие ворота города (XIII в.); реставрация 2021–2023 |
 | [[Stara-trznica|Старая тржница]] | 1-stare-mesto | Крытый рынок (1910) на месте Хлебного рынка и костёла св. Лаврентия |
 | [[Kupele-Grossling|Купальни Грёсслинг]] | 1-stare-mesto | Бани 1895 года; реконструкция OPPS Architettura к ~2027 |
-| [[Obchodna-ulica|Улица Обходна]] | 1-stare-mesto | Старинная торговая улица: Шёндорф, виноградари, ломбард 1772 года, витрины Стахо |
+| [[Obchodna-ulica|Улица Обходна]] | 1-stare-mesto | Старинная торговая улица: Шёндорф (villa Zeplok, 1279), виноградари, ломбард 1772 года, витрины Стахо |
+| [[Dom-sluzby-Bata|Дом услуг «Батя»]] | 1-stare-mesto | «Большой Батя» Карфика (1931) на месте винарни «Шмидт-Гансль»; ступенчатый силуэт ради вида на Михальскую башню |
 | [[Divadlo-Arena|Театр «Арена»]] | 5-petrzalka | Исторический театр 1828 года на Тыршовой набережной; реконструкция 2022 года «в облик 1939-го» |
 | [[Mauzoleum-Chatama-Sofera|Мавзолей Хатама Софера]] | 1-stare-mesto | Могила великого раввина на месте старейшего еврейского кладбища; ансамбль Квасницы (2002) |
 | [[Dom-svateho-Martina|Собор святого Мартина]] | 1-stare-mesto | Коронационный храм (19 коронаций); готика Пухспаума, барокко Доннера, крипты, Мартинеум |
