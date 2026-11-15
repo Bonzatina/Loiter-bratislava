@@ -6,8 +6,8 @@ fame: 2
 district: 1-stare-mesto
 coords: [48.14140, 17.10700]
 tags: [square, promenade, corso, embassies, theatre]
-sources: [hviezdoslavovo-namestie-skwiki-2026]
-updated: 2026-07-12
+sources: [hviezdoslavovo-namestie-skwiki-2026, hlavne-namestie-bratislavaden-2026]
+updated: 2026-11-15
 ---
 
 # Hviezdoslav Square (Hviezdoslavovo námestie)
@@ -18,7 +18,7 @@ Hviezdoslav Square (Hviezdoslavovo námestie) is Bratislava's main promenade: a 
 
 The history of the square's names is a short course in the city's history: from the late 18th century it was called Promenade, in 1840–1852 Theaterplatz, then for a decade it bore the name of Field Marshal Radetzky, from 1899 to 1920 that of Lajos Kossuth, and through the first Czechoslovak decade it was Palackého sady. Its appearance changed too: until recently the square resembled a small city park, but a reconstruction at the end of the 20th century turned it into an urban corso — with a longitudinal fountain along its axis, a stage for concerts and dense rows of restaurant terraces along the northern side.
 
-The eastern end of the square is anchored by the historic building of the National Theatre, next to which stands the revived historic [[Hotel-Carlton|Carlton hotel]], inseparable from the image of the old town. The southern side is occupied by the embassies of the United States and Germany; the security barriers of the American mission are a constant subject of civic dispute, marring the promenade. The square also holds the fountain "Girl with a Deer" by [[Rigele-Alojz|Alojz Rigele]].
+The eastern end of the square is anchored by the historic building of the National Theatre, next to which stands the revived historic [[Hotel-Carlton|Carlton hotel]], inseparable from the image of the old town. In the 1960s the Perugia bar stood opposite it, the place associated with Bratislava's first striptease show: such bars admitted men only in a suit, or at least a jacket and tie, and the evening got going around two or three in the morning. The southern side is occupied by the embassies of the United States and Germany; the security barriers of the American mission are a constant subject of civic dispute, marring the promenade. The square also holds the fountain "Girl with a Deer" by [[Rigele-Alojz|Alojz Rigele]].
 
 ## See Also
 

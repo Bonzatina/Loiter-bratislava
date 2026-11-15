@@ -6,13 +6,13 @@ fame: 4
 district: 1-stare-mesto
 coords: [48.14376, 17.10879]
 tags: [town-hall, medieval, main-square, justice, turmmusik]
-sources: [radnica-zabavy-bratislavskenoviny-2024, tresty-bratislavskenoviny-2024]
-updated: 2026-07-07
+sources: [radnica-zabavy-bratislavskenoviny-2024, tresty-bratislavskenoviny-2024, hlavne-namestie-bratislavaden-2026]
+updated: 2026-11-15
 ---
 
 # The Old Town Hall (Stará radnica)
 
-The Old Town Hall (Stará radnica) by the Main Square is the centuries-old heart of Pressburg's municipal self-government and one of the city's oldest ensembles, home today to the [[Muzeum-mesta-Bratislavy|Bratislava City Museum]]. Within its walls fitted the whole amplitude of old city life: from magistrate sessions and prison cellars to feasts that lasted for days.
+The Old Town Hall (Stará radnica) by the Main Square is the centuries-old heart of Pressburg's municipal self-government and one of the city's oldest ensembles, home today to the [[Muzeum-mesta-Bratislavy|Bratislava City Museum]]. It was not built in one go or to one design: its present form grew out of several medieval burgher houses, joined and rebuilt. The town council acquired the first of them in 1387, and from 1434 the town hall was in full use for municipal government. Within its walls fitted the whole amplitude of old city life: from magistrate sessions and prison cellars to feasts that lasted for days.
 
 ![The Old Town Hall tower](/assets/stara-radnica.jpg)
 

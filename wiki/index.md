@@ -301,6 +301,7 @@
 | `paracelsus-bratislavaden-2026` | https://bratislavaden.sk/vedeli-ste-o-tom-ze-slavny-lekar-paracelsus-kedysi-navstivil-bratislavu-udalost-pripomina-pamatna-tabula/ | Bratislavaden: Парацельс в Прессбурге и памятная доска |
 | `paracelsus-pamepocha-2026` | https://pam.epocha.sk/pamatniky-bratislava/stare-mesto/paracelsus-von-hohenheim-1493-1541-ursulinska-ul | Pam.epocha: доска Парацельса — Фауст, Бехайм, описание рельефа |
 | `nova-budova-snd-bratislavaden-2026` | https://bratislavaden.sk/slovenske-narodne-divadlo-v-bratislave-pozna-kazdy-no-tieto-zaujimavosti-ste-o-novej-budove-mozno-nevedeli/ | Bratislavaden: новое здание СНТ — конкурс, стройка, цифры и художественные элементы |
+| `hlavne-namestie-bratislavaden-2026` | https://bratislavaden.sk/hlavne-namestie-v-bratislave-ukryva-pribehy-ktore-by-ste-necakali-najskor-popravy-potom-skryty-striptizovy-klub/ | Bratislavaden: Главная площадь — торг, фонтан Роланда, сквер 1884 года, ночная жизнь 1960-х |
 | `roller-romanfecikgallery-2026` | https://romanfecikgallery.sk/kategoria-produktu/peter-roller/ | Galéria Romana Fecika: Петер Роллер — биография, образование, премии, выставки, работы |
 | `roller-petrogramy-webumenia-2026` | https://www.webumenia.sk/en/dielo/SVK:TMP.1133 | Web umenia: «Петрограммы» Роллера (2023) в собрании SNG — описание проекта |
 | `morovy-stlp-gib-2026` | https://www.gib-bratislava.eu/file/1682670 | GIB: чумной столб на Рыбной площади — история, описание, реставрация 2003–2007 |
@@ -346,6 +347,9 @@
 | `mur-webnode-2026` | https://mur3.webnode.sk/autorska-explikacia/ | Сайт фильма «Múr»: авторская экспликация, таймлапсы 2014–2016, творческая группа |
 | `mur-fluidumfilm-2026` | https://www.fluidumfilm.sk/l/mur-2017/ | Fluidum Film: «Múr» (2017) — съёмки 2013–2017, поддержка AVF |
 | `mierova-kolonia-skwiki-2026` | https://sk.wikipedia.org/wiki/Mierová_kolónia | Словацкая Википедия: Мировая колония — Карфик, «Вистра-колония», четыре улицы |
+| `slubekova-zahrada-skwiki-2026` | https://sk.wikipedia.org/wiki/Slubekova_záhrada | Словацкая Википедия: сад Слубека — усадьба Есенака, «Слубечка», детская площадка |
+| `slubekov-liehovar-skwiki-2026` | https://sk.wikipedia.org/wiki/Slubekov_liehovar_a_likérka | Словацкая Википедия: винокурня и ликёрный завод Слубека (1806) |
+| `kozia-ulica-sme-2005` | https://bratislava.sme.sk/c/1921870/tovaren-na-rozolise-prevadzkovala-zena.html | SME: Козья улица — фабрикой розолисов управляла женщина |
 | `tramin-archinfo-2026` | https://www.archinfo.sk/diela/obcianska-stavba/materska-skola-tramin.html | Archinfo: МШ «Трамин» — PANTOGRAPH, 2019–2024, 649 м², 88 мест, CLT и клеёная древесина |
 
 ## Городские части (mestské časti)
@@ -389,6 +393,8 @@
 | [[Dom-Slovenskej-ligy|Дом Словацкой лиги]] | 1-stare-mesto | Модернистский пассаж Гарминца (1936) |
 | [[Evanjelicky-kostol-Legionarska|Евангелическая церковь на Легионерской]] | 1-stare-mesto | Кирпичный конструктивизм Гарминца (1932) |
 | [[Sanatorium-Koch|Санаторий Коха]] | 1-stare-mesto | Функционалистская клиника Юрковича (1930) с садом |
+| [[Slubekova-zahrada|Сад Слубека]] | 1-stare-mesto | Сад «Слубечка» при ликёрной фабрике (план 1894–1897); ныне детская площадка |
+| [[Slubekov-liehovar|Винокурня и ликёрный завод Слубека]] | 1-stare-mesto | Фабрика розолисов и рома (1806), при вдове Зузане — медали Пешта 1843 и 1846 |
 | [[Jurkovicova-teplaren|Юрковичова теплярня]] | 1-stare-mesto | Индустриальный модернизм (1942); ревитализирована в Sky Park |
 | [[Legionarske-domy|Дома легионеров]] | 3-nove-mesto | Рондокубизм Юрковича и Пацла (1920-е) |
 | [[Kostol-svatej-Margity|Костёл святой Маргиты]] | 4-lamac | Одна из последних работ Гарминца (1947–1951) |
@@ -567,7 +573,7 @@
 | [[Chorvatske-rameno|Хорватское рамено]] | 5-petrzalka | 5138 м канала по руслу дунайского рукава; вода появилась только в 1993-м |
 | [[Velky-Drazdiak|Вельки-Драждяк]] | 5-petrzalka | 13 га воды после гравийного карьера; купание на свой страх под ЛЭП 110 кВ |
 | [[Kupalisko-Lido|Купальня «Лидо»]] | 5-petrzalka | Главный пляж города 1928–1980-х; замена ему — купальня на Тегельном поле (1943) |
-| [[Hlavne-namestie|Главная площадь]] | 1-stare-mesto | Торг с 1373 года; шесть имён за век — от Франца Иосифа до 4 апреля и обратно |
+| [[Hlavne-namestie|Главная площадь]] | 1-stare-mesto | Торг с 1373 года; фонтан Роланда (1572), сквер 1884 года; шесть имён за век — от Франца Иосифа до 4 апреля и обратно |
 | [[Frantiskansky-kostol|Францисканский костёл]] | 1-stare-mesto | Старейший храм города (1297); верх башни с 1897 года стоит беседкой в Петржалке |
 | [[Kostol-klarisiek|Костёл клариссок]] | 1-stare-mesto | Пятигранная башня на пилонах нефа; больница, богадельня, гимназия, концертный зал |
 | [[Jezuitsky-kostol|Иезуитский костёл]] | 1-stare-mesto | Молельня без башни по протестантским предписаниям (1636–1638); отобрана в 1672-м |

@@ -37,6 +37,8 @@ In a red field, a silver fortress: a crenellated wall with a gate and three emba
 - [[Dom-Slovenskej-ligy|House of the Slovak League]] — Harminc's modernist arcade
 - [[Evanjelicky-kostol-Legionarska|Protestant church on Legionárska]] — brick Constructivism
 - [[Sanatorium-Koch|Koch Sanatorium]] — Jurkovič's functionalist clinic with a garden
+- [[Slubekova-zahrada|Slubek Garden]] — a liqueur makers' former garden, now a playground in a courtyard off Palisády
+- [[Slubekov-liehovar|Slubek Distillery and Liqueur Works]] — the vanished rosolio and rum factory on Kozia street (1806)
 - [[Jurkovicova-teplaren|Jurkovič Heating Plant]] — industrial modernism, the heart of Sky Park
 - [[Dom-Miluckeho|Ferdinand Milučký's House]] — modernism with a folk soul on Révová
 - [[Anatomicky-ustav|Institute of Anatomy]] — Slovakia's best Rondocubism
