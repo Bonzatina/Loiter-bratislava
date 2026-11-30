@@ -9,7 +9,7 @@ import { loadWikiPages } from './wiki'
 import { renderPage, renderDetailPage, renderAboutPage } from './templates'
 import { wikiPrefix, wikiUrl } from './routes'
 import { notesEnabled, validateNote, sendNote } from './notes'
-import type { NoteState } from './page-detail'
+import { esc, type NoteState } from './page-detail'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ASSETS_ROOT  = path.resolve(__dirname, '../assets')
@@ -51,7 +51,7 @@ async function serveWikiPage(
   const pages = await loadWikiPages()
   const slugLower = slug.toLowerCase()
   const page = pages.find(p => p.slug.toLowerCase() === slugLower)
-  if (!page) { res.status(404).send(`Page not found: ${slug}`); return }
+  if (!page) { res.status(404).send(`Page not found: ${esc(slug)}`); return }
 
   const enPath = page.filePath.replace(/\.md$/, '.en.md')
   let hasEn = false
@@ -69,12 +69,26 @@ async function serveWikiPage(
   res.send(renderDetailPage(page, bodyHtml, { current: effectiveLang, nav, slug, hasEn }, displayTitle, noteState))
 }
 
+// ── Async handlers ───────────────────────────────────────────────────────────
+// Express 4 does not look at the promise an async handler returns: a rejection
+// there is an unhandled one, and Node ends the process on it. Every async route
+// goes through this, so a failure becomes a 500 for one request instead.
+
+type AsyncHandler = (
+  req: express.Request,
+  res: express.Response,
+  next: express.NextFunction,
+) => Promise<void>
+
+const safe = (fn: AsyncHandler): express.RequestHandler =>
+  (req, res, next) => { fn(req, res, next).catch(next) }
+
 // ── Visitor notes ────────────────────────────────────────────────────────────
 // One endpoint for every page: the slug travels in the form body. Post/Redirect/Get
 // on success so a refresh cannot send the note twice; on failure the page is
 // re-rendered with the form open and the typed text preserved.
 
-app.post('/note', express.urlencoded({ extended: false, limit: '32kb' }), async (req, res) => {
+app.post('/note', express.urlencoded({ extended: false, limit: '32kb' }), safe(async (req, res) => {
   if (!notesEnabled()) { res.status(404).send('Not found'); return }
 
   const body = (req.body ?? {}) as Record<string, unknown>
@@ -105,7 +119,7 @@ app.post('/note', express.urlencoded({ extended: false, limit: '32kb' }), async 
     console.error('[note] send failed:', err)
     await serveWikiPage(page.slug, nav, res, { status: 'err', code: 'mail', values: check.values })
   }
-})
+}))
 
 // `?note=ok` after the redirect that follows a successful submission.
 function noteBanner(req: express.Request): NoteState | undefined {
@@ -116,26 +130,41 @@ function noteBanner(req: express.Request): NoteState | undefined {
 
 app.get('/en/about', (_req, res) => res.send(renderAboutPage('en')))
 
-app.get('/en', async (_req, res) => {
+app.get('/en', safe(async (_req, res) => {
   const pages = await loadWikiPages()
   res.send(renderPage(pages, 'en'))
-})
+}))
 
-app.get('/en/:slug', async (req, res) => {
-  await serveWikiPage(decodeURIComponent(req.params.slug), 'en', res, noteBanner(req))
-})
+// `req.params.slug` arrives already percent-decoded by Express. Decoding it a
+// second time threw on any slug holding a literal `%` — `/%25` — and, inside an
+// async handler, took the process down with it.
+app.get('/en/:slug', safe(async (req, res) => {
+  await serveWikiPage(req.params.slug, 'en', res, noteBanner(req))
+}))
 
 // ── RU routes ────────────────────────────────────────────────────────────────
 
 app.get('/about', (_req, res) => res.send(renderAboutPage('ru')))
 
-app.get('/', async (_req, res) => {
+app.get('/', safe(async (_req, res) => {
   const pages = await loadWikiPages()
   res.send(renderPage(pages, 'ru'))
-})
+}))
 
-app.get('/:slug', async (req, res) => {
-  await serveWikiPage(decodeURIComponent(req.params.slug), 'ru', res, noteBanner(req))
+app.get('/:slug', safe(async (req, res) => {
+  await serveWikiPage(req.params.slug, 'ru', res, noteBanner(req))
+}))
+
+// Last: whatever a handler threw or rejected with. A malformed percent-escape in
+// the URL (`/%E0`) is reported by Express itself as a 400 and keeps that status;
+// everything else is ours and is a 500. The detail goes to the log only — Express's
+// default handler would print a stack trace into the response.
+app.use((err: unknown, req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  const status = Number((err as { status?: unknown } | null)?.status)
+  if (status >= 400 && status < 500) { res.status(status).send('Bad request'); return }
+  console.error(`[error] ${req.method} ${req.path}:`, err)
+  if (res.headersSent) { res.end(); return }
+  res.status(500).send('Server error')
 })
 
 app.listen(PORT, () => {

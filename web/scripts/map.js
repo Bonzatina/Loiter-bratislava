@@ -527,7 +527,7 @@ document.querySelectorAll('.legend-btn').forEach(btn => {
       const visible = markerObjects
         .filter(({ page: p }) => isVisible(p.type, p.domain) && bounds.contains(L.latLng(p.coords[0], p.coords[1])))
         .map(({ page }) => page)
-      renderList(visible)
+      renderList([...visible, ...noCoords.filter(p => isVisible(p.type, p.domain))])
     } else {
       update()
     }
