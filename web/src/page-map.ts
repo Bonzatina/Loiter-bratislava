@@ -7,7 +7,7 @@ export function renderPage(pages: WikiPage[], lang: 'ru' | 'en' = 'ru'): string 
     lang,
     title:  'Loiter: Bratislava',
     styles: [
-      'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+      '/vendor/leaflet/leaflet.css',
       '/styles/shared.css',
       '/styles/map.css',
     ],
@@ -29,7 +29,7 @@ ${renderHeader(undefined, { current: lang })}
 
 <div class="content" id="list-content"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/vendor/leaflet/leaflet.js"></script>
 <script>
   window.DATA = {
     pages: ${JSON.stringify(pages)},

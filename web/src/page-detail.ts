@@ -1,7 +1,8 @@
 import type { WikiPage } from './wiki'
 import { renderHeader, renderHtmlDocument, type LangConfig } from './shared'
-import { homeUrl, mapHighlightUrl } from './routes'
-import { UI_STRINGS } from './constants'
+import { homeUrl, mapHighlightUrl, wikiUrl } from './routes'
+import { UI_STRINGS, MARKER_COLOR, DOMAIN_COLOR } from './constants'
+import { nearest, formatDistance } from './nearby'
 import { notesEnabled, stamp, notesContact, NOTE_MAX, type NoteErrorCode, type NoteValues } from './notes'
 
 /** State of the visitor-note form after a submission attempt. */
@@ -89,17 +90,83 @@ function renderNoteForm(
     </details>`
 }
 
+// ── Where the page sits ──────────────────────────────────────────────────────
+// The district and quarter badges name where a page belongs. When there is a page
+// for that district or quarter, the badge links to it and carries its title; when
+// there is none, the badge stays the bare value.
+
+const key = (s: string): string => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+const pageTitle = (p: WikiPage, lang: 'ru' | 'en'): string => (lang === 'en' && p.enTitle) || p.title
+
+function areaPageOf(page: WikiPage, pages: WikiPage[]): WikiPage | undefined {
+  if (!page.district || page.type === 'district') return undefined
+  const k = key(page.district)
+  return pages.find(p => p.type === 'district' && key(p.district ?? p.slug) === k)
+}
+
+function subareaPageOf(page: WikiPage, pages: WikiPage[]): WikiPage | undefined {
+  if (!page.quarter) return undefined
+  const k = key(page.quarter)
+  return pages.find(p => p.type === 'quarter' && p.slug !== page.slug && key(p.slug) === k)
+}
+
+function placeBadge(value: string, target: WikiPage | undefined, lang: 'ru' | 'en'): string {
+  if (!target) return `<span class="badge">${esc(value)}</span>`
+  return `<a class="badge badge-link" href="${wikiUrl(target.slug, lang)}">${esc(pageTitle(target, lang))}</a>`
+}
+
+// ── Рядом ────────────────────────────────────────────────────────────────────
+// The nearest objects, each with the dot it has on the map and its distance.
+// Rendered on the server from the page list already in memory, so it costs no
+// request and works without JavaScript. See nearby.ts for the rules.
+
+/** Page types «Рядом» is shown on, and the types it chooses from. */
+const NEARBY_ON: readonly string[] = ['place', 'quarter']
+const NEARBY_TYPES: readonly string[] = ['place']
+
+/** The colour scripts/map.js gives the page's marker. */
+function markerColor(p: WikiPage): string {
+  if (p.type === 'place' && p.domain) {
+    for (const d of p.domain.split(',').map(s => s.trim())) {
+      if (DOMAIN_COLOR[d]) return DOMAIN_COLOR[d]
+    }
+  }
+  return MARKER_COLOR[p.type] ?? '#666'
+}
+
+function renderNearby(page: WikiPage, pages: WikiPage[], lang: 'ru' | 'en'): string {
+  if (!NEARBY_ON.includes(page.type)) return ''
+  const around = nearest(page, pages, NEARBY_TYPES)
+  if (!around.length) return ''
+  const ui = UI_STRINGS[lang]
+  const items = around.map(({ page: p, km }) =>
+    `<li><span class="nearby-dot" style="background:${markerColor(p)}"></span>` +
+    `<a href="${wikiUrl(p.slug, lang)}">${esc(pageTitle(p, lang))}</a>` +
+    `<span class="nearby-dist">${formatDistance(km, lang)}</span></li>`,
+  ).join('\n        ')
+  return `<section class="nearby">
+      <h2>${ui.nearby}</h2>
+      <ul>
+        ${items}
+      </ul>
+      <p class="nearby-hint">${ui.nearbyHint}</p>
+    </section>`
+}
+
 export function renderDetailPage(
   page: WikiPage,
   bodyHtml: string,
   langConfig: LangConfig,
   displayTitle: string,
   noteState?: NoteState,
+  /** Every page — what the badges link to and «Рядом» chooses from. */
+  pages: WikiPage[] = [],
 ): string {
+  const navLang = langConfig.nav ?? langConfig.current
   const meta = [
     `<span class="badge">${page.type}</span>`,
-    page.district ? `<span class="badge">${page.district}</span>` : '',
-    page.quarter  ? `<span class="badge">${page.quarter}</span>`  : '',
+    page.district ? placeBadge(page.district, areaPageOf(page, pages), navLang) : '',
+    page.quarter ? placeBadge(page.quarter, subareaPageOf(page, pages), navLang) : '',
     page.domain    ? `<span class="badge">${page.domain}</span>`    : '',
     page.coords    ? `<span class="badge">${page.coords[0]}, ${page.coords[1]}</span>` : '',
   ].filter(Boolean).join('')
@@ -122,6 +189,7 @@ export function renderDetailPage(
     <h1>${displayTitle}</h1>
     <div class="meta">${meta}</div>
     <div class="body">${bodyHtml}</div>
+    ${renderNearby(page, pages, nav)}
     ${renderNoteForm(page, displayTitle, nav, noteState)}
   </div>`,
   })

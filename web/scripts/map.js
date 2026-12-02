@@ -18,6 +18,17 @@ const mapBase  = lang === 'en' ? '/en' : '/'
 function pageTitle(p) { return (lang === 'en' && p.enTitle) ? p.enTitle : p.title }
 
 let searchQuery = ''
+/** Page by slug — the answers of the text search name their pages this way. */
+const pageBySlug = new Map(allPages.map(p => [p.slug, p]))
+
+// State of the search in page text — see «Search in the text of the pages» below.
+const TEXT_SEARCH_MIN = 3
+const TEXT_SEARCH_DELAY_MS = 250
+/** The last answer, and the query it answers. `slugs` lets the map light up its markers. */
+let textSearch = { q: '', hits: [], more: false, slugs: new Set() }
+let textSearchTimer = null
+/** True from the moment a query is scheduled until its answer (or failure) arrives. */
+let textSearchPending = false
 
 function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') }
 
@@ -136,7 +147,7 @@ function syncMarkers() {
     }
     if (searchQuery) {
       const page = allPages.find(p => p.slug === slug)
-      const matches = page ? matchesQuery(page, searchQuery) : slug.toLowerCase().includes(searchQuery.toLowerCase())
+      const matches = page ? isFound(page) : slug.toLowerCase().includes(searchQuery.toLowerCase())
       layer.setStyle(isLine
         ? { opacity: matches ? 0.35 : 0.07 }
         : { opacity: matches ? 1 : 0.25, fillOpacity: matches ? 0.8 : 0.15 }
@@ -155,7 +166,7 @@ function syncMarkers() {
       marker.setStyle({ opacity: 0, fillOpacity: 0 })
       return
     }
-    if (searchQuery && !matchesQuery(p, searchQuery)) {
+    if (searchQuery && !isFound(p)) {
       marker.setStyle({ color: '#bbb', fillColor: '#ccc', fillOpacity: 0.15, opacity: 0.25 })
       return
     }
@@ -584,9 +595,25 @@ const wasRestored = restoreState()
 // ── Search ────────────────────────────────────────────────────────────────
 
 function applySearch(q) {
+  const wasSearching = Boolean(searchQuery)
   searchQuery = q.trim()
+  // The results are under the map, which fills the screen: the first character
+  // typed would otherwise change a list nobody can see. Once, when a search
+  // begins — not on every keystroke, and not if the reader has scrolled since.
+  //
+  // `searching` on <body> holds the page at least a screen tall below the box (see
+  // map.css). Without it every keystroke made the screen jump: the list is rebuilt
+  // shorter, the page loses its height, and the browser snaps back up to the map.
+  document.body.classList.toggle('searching', Boolean(searchQuery))
+  if (searchQuery && !wasSearching) {
+    const wrap = document.querySelector('.search-wrap')
+    if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }
   const clearBtn = document.getElementById('search-clear')
   if (clearBtn) clearBtn.style.display = searchQuery ? '' : 'none'
+
+  // First, so that markers and list are drawn knowing an answer is on its way.
+  searchInText(searchQuery)
 
   if (!searchQuery) {
     syncMarkers()
@@ -603,8 +630,81 @@ function applySearch(q) {
   }
 
   syncMarkers()
-  const results = allPages.filter(p => matchesQuery(p, searchQuery))
-  renderList(results, { searchMode: true })
+  renderSearchResults()
+}
+
+/** The list in search mode: matches by name, then — once they arrive — by text. */
+function renderSearchResults() {
+  const byName = allPages.filter(p => matchesQuery(p, searchQuery))
+  renderList(byName, { searchMode: true })
+  if (!textAnswerFits()) return
+
+  // A page already listed for its name is not listed again for its text.
+  const named = new Set(byName.map(p => p.slug))
+  const hits = textSearch.hits.filter(h => !named.has(h.slug) && pageBySlug.has(h.slug))
+  if (!hits.length) return
+  const items = hits.map(h => {
+    const p = pageBySlug.get(h.slug)
+    return `<li><a href="${wikiBase}/${encodeURIComponent(p.slug)}">${pageTitle(p)}</a>` +
+      `<p>${h.snippet}</p></li>`
+  }).join('')
+  const el = document.getElementById('list-content')
+  // renderList wrote «нет объектов» when nothing matched by name; with matches in
+  // the text that line would be false.
+  if (!byName.length) el.innerHTML = ''
+  el.insertAdjacentHTML('beforeend',
+    `<h2>${ui.inText} <span class="count">${hits.length}</span></h2>` +
+    `<ul class="text-hits">${items}</ul>` +
+    (textSearch.more ? `<p class="hint">${ui.inTextMore}</p>` : ''))
+}
+
+// ── Search in the text of the pages ───────────────────────────────────────
+// Names, tags and areas are matched right here against the page list. The page
+// BODIES are not in the browser — shipping them would cost megabytes before the
+// first keystroke — so for those the query goes to the server (src/search.ts),
+// which answers with the pages that mention it and a fragment around the match.
+//
+// Asked only after a pause in typing and only for three characters or more. An
+// answer that comes back for a query the reader has already changed is dropped.
+
+// Whether the answer in hand may be shown for what is in the box now. For the very
+// query it answers, always. And while the answer to a longer or shorter version of
+// it is on its way: «гро» → «гроп» would otherwise blank the results for a quarter
+// of a second after every letter, only to bring nearly the same ones back.
+function textAnswerFits() {
+  if (!textSearch.q || searchQuery.length < TEXT_SEARCH_MIN) return false
+  if (textSearch.q === searchQuery) return true
+  return textSearchPending && (searchQuery.startsWith(textSearch.q) || textSearch.q.startsWith(searchQuery))
+}
+
+function searchInText(q) {
+  clearTimeout(textSearchTimer)
+  textSearchPending = false
+  if (q.length < TEXT_SEARCH_MIN || typeof fetch !== 'function') return
+  if (q === textSearch.q) return   // already answered: back to a query just seen
+  textSearchPending = true
+  textSearchTimer = setTimeout(() => {
+    fetch(`${wikiBase}/search?q=${encodeURIComponent(q)}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (!data || q !== searchQuery) return
+        textSearchPending = false
+        textSearch = { q, hits: data.hits, more: data.more, slugs: new Set(data.hits.map(h => h.slug)) }
+        syncMarkers()
+        renderSearchResults()
+      })
+      // Offline, or the server is restarting: names still work. Said in the console
+      // rather than swallowed, so a real fault in the code above is not hidden too.
+      .catch(err => {
+        if (q === searchQuery) { textSearchPending = false; syncMarkers(); renderSearchResults() }
+        console.warn('[search] text search failed:', err)
+      })
+  }, TEXT_SEARCH_DELAY_MS)
+}
+
+/** Whether a page counts as found: by name, or by the text answer for this query. */
+function isFound(p) {
+  return matchesQuery(p, searchQuery) || (textAnswerFits() && textSearch.slugs.has(p.slug))
 }
 
 const searchInput = document.getElementById('search-input')

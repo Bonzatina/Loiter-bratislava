@@ -2,6 +2,7 @@ import express from 'express'
 import compression from 'compression'
 import fs from 'fs/promises'
 import path from 'path'
+import { createRequire } from 'module'
 import { fileURLToPath } from 'url'
 import matter from 'gray-matter'
 import { marked } from 'marked'
@@ -10,11 +11,20 @@ import { renderPage, renderDetailPage, renderAboutPage } from './templates'
 import { wikiPrefix, wikiUrl } from './routes'
 import { notesEnabled, validateNote, sendNote } from './notes'
 import { esc, type NoteState } from './page-detail'
+import { searchPages, warmSearch } from './search'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ASSETS_ROOT  = path.resolve(__dirname, '../assets')
 const STYLES_ROOT  = path.resolve(__dirname, '../styles')
 const SCRIPTS_ROOT = path.resolve(__dirname, '../scripts')
+// Leaflet comes out of the installed npm package, not from a CDN: every marker and
+// list row is drawn by a script that waits for the library, so a slow unpkg.com was
+// an empty page. The version is pinned exactly in package.json — Leaflet 2 drops the
+// global `L` that scripts/map.js is written against.
+const LEAFLET_ROOT = path.join(
+  path.dirname(createRequire(import.meta.url).resolve('leaflet/package.json')),
+  'dist',
+)
 
 const app = express()
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3002
@@ -27,6 +37,7 @@ app.use(compression())
 app.use('/assets',  express.static(ASSETS_ROOT))
 app.use('/styles',  express.static(STYLES_ROOT))
 app.use('/scripts', express.static(SCRIPTS_ROOT))
+app.use('/vendor/leaflet', express.static(LEAFLET_ROOT))
 
 // The detail template already renders the frontmatter `title` as the page <h1>.
 // Every page body also opens with a `# Title` heading (nice when reading the raw
@@ -66,7 +77,7 @@ async function serveWikiPage(
   const bodyHtml = marked.parse(processWikilinks(stripLeadingH1(content), prefix)) as string
   const displayTitle = (data.title as string) || page.title
 
-  res.send(renderDetailPage(page, bodyHtml, { current: effectiveLang, nav, slug, hasEn }, displayTitle, noteState))
+  res.send(renderDetailPage(page, bodyHtml, { current: effectiveLang, nav, slug, hasEn }, displayTitle, noteState, pages))
 }
 
 // ── Async handlers ───────────────────────────────────────────────────────────
@@ -126,9 +137,17 @@ function noteBanner(req: express.Request): NoteState | undefined {
   return req.query.note === 'ok' ? { status: 'ok' } : undefined
 }
 
+// ── Search in the text of the pages ──────────────────────────────────────────
+// The map's search box matches names in the browser; for the page bodies it asks
+// here (see search.ts). Registered before `/:slug`, so `search` is not a page slug.
+const textSearch = (lang: 'ru' | 'en'): express.RequestHandler => safe(async (req, res) => {
+  res.json(await searchPages(lang, typeof req.query.q === 'string' ? req.query.q : ''))
+})
+
 // ── EN routes (must come before /:slug to avoid /en being captured as slug) ──
 
 app.get('/en/about', (_req, res) => res.send(renderAboutPage('en')))
+app.get('/en/search', textSearch('en'))
 
 app.get('/en', safe(async (_req, res) => {
   const pages = await loadWikiPages()
@@ -145,6 +164,7 @@ app.get('/en/:slug', safe(async (req, res) => {
 // ── RU routes ────────────────────────────────────────────────────────────────
 
 app.get('/about', (_req, res) => res.send(renderAboutPage('ru')))
+app.get('/search', textSearch('ru'))
 
 app.get('/', safe(async (_req, res) => {
   const pages = await loadWikiPages()
@@ -169,5 +189,11 @@ app.use((err: unknown, req: express.Request, res: express.Response, _next: expre
 
 app.listen(PORT, () => {
   console.log(`Running at http://localhost:${PORT}`)
-  loadWikiPages().then(pages => console.log(`Wiki cache warm: ${pages.length} pages`))
+  loadWikiPages()
+    .then(pages => {
+      console.log(`Wiki cache warm: ${pages.length} pages`)
+      return warmSearch()
+    })
+    .then(docs => console.log(`Search index warm: ${docs} texts`))
+    .catch(err => console.error('[warm]', err))
 })

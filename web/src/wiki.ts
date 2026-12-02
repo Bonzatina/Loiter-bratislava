@@ -66,12 +66,16 @@ async function readDir(dir: string): Promise<WikiPage[]> {
 }
 
 let _cache: WikiPage[] | null = null
+// Counts content changes, so that what is derived from the pages — the search
+// index — knows when it is stale.
+let _generation = 0
+export const contentGeneration = (): number => _generation
 
 // Invalidate cache whenever any .md file in the wiki changes.
 // This must be the callback API from 'fs': fs/promises' watch() takes no
 // listener and returns an async iterator, so the cache was never dropped.
 fsSync.watch(WIKI_ROOT, { recursive: true }, (_event, filename) => {
-  if (typeof filename === 'string' && filename.endsWith('.md')) _cache = null
+  if (typeof filename === 'string' && filename.endsWith('.md')) { _cache = null; _generation++ }
 })
 
 async function _loadWikiPages(): Promise<WikiPage[]> {
