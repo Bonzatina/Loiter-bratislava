@@ -55,14 +55,18 @@ export function plainText(content: string): string {
  * at a position in the folded text is cut out of the original at the same one.
  */
 export function fold(text: string): string {
-  let out = ''
+  // Pieces joined at the end, NOT `out += …`: appending a character at a time leaves
+  // V8 holding the string as a tree of concatenations, some 30 bytes a character.
+  // The index of the rural wiki took 270 MB that way and 55 MB this way, and the
+  // 270 put a 512 MB host out of memory at startup.
+  const out: string[] = []
   for (const ch of text.normalize('NFC')) {
     const f = ch.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
     // A character outside the BMP is two code units; keep the folded text the same
     // length as the original so positions agree.
-    out += (f[0] ?? ' ').padEnd(ch.length, ' ')
+    out.push((f[0] ?? ' ').padEnd(ch.length, ' '))
   }
-  return out
+  return out.join('')
 }
 
 /** NFC first, so `fold` and the text it was made from have equal length. */
@@ -154,6 +158,11 @@ interface Index { generation: number; docs: Doc[] }
 const indexes = new Map<string, Index>()
 const building = new Map<string, Promise<Index>>()
 
+// One Doc per FILE, shared by both indexes. A page without an `.en.md` is the same
+// file in both languages: indexed separately, each copy held its text over again.
+// Dropped when the content changes.
+let fileDocs: { generation: number; docs: Map<string, Doc> } = { generation: -1, docs: new Map() }
+
 /**
  * The text of every page in one language — what a reader of that language is
  * actually shown: the `.en.md` where there is one, the Russian file otherwise.
@@ -169,16 +178,24 @@ async function indexFor(lang: Lang): Promise<Index> {
 
   const build = (async (): Promise<Index> => {
     const docs: Doc[] = []
-    for (const page of await loadWikiPages()) {
-      let raw: string | undefined
-      if (lang === 'en') {
-        try { raw = await fs.readFile(page.filePath.replace(/\.md$/, '.en.md'), 'utf-8') } catch {}
-      }
-      if (raw === undefined) {
-        try { raw = await fs.readFile(page.filePath, 'utf-8') } catch { continue }   // removed since the list was read
-      }
+    if (fileDocs.generation !== generation) fileDocs = { generation, docs: new Map() }
+    const shared = fileDocs.docs
+    // The file as a Doc; undefined when there is no such file (no `.en.md`, or the
+    // page was removed since the list was read).
+    const read = async (file: string, slug: string): Promise<Doc | undefined> => {
+      const kept = shared.get(file)
+      if (kept) return kept
+      let raw: string
+      try { raw = await fs.readFile(file, 'utf-8') } catch { return undefined }
       const text = canonical(plainText(matter(raw).content))
-      docs.push({ slug: page.slug, text, folded: fold(text) })
+      const doc = { slug, text, folded: fold(text) }
+      shared.set(file, doc)
+      return doc
+    }
+    for (const page of await loadWikiPages()) {
+      const doc = (lang === 'en' ? await read(page.filePath.replace(/\.md$/, '.en.md'), page.slug) : undefined)
+        ?? await read(page.filePath, page.slug)
+      if (doc) docs.push(doc)
     }
     const index = { generation, docs }
     indexes.set(key, index)
