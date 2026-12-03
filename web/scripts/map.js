@@ -133,43 +133,46 @@ const markerObjects = mappable.map(p => {
     `<small>${p.type}${p.quarter ? ' · ' + p.quarter : ''}</small><br>` +
     `<a href="${wikiBase}/${encodeURIComponent(p.slug)}">${ui.open}</a>`
   )
-  return { marker, page: p, baseColor: color }
+  return { marker, page: p, baseColor: color, drawn: true }
 })
 
 // ── Type visibility + marker sync ────────────────────────────────────────
 
+// A marker that is filtered out — by a legend button, or by a search it does not
+// match — is TAKEN OFF the map, not made transparent. An invisible marker still
+// caught the mouse: the cursor turned into a pointer over an empty patch of map,
+// and a click there opened the popup of something the reader had just switched off.
+//
+// Dimming is kept for one case only, the box selection: there the markers outside
+// the box stay as grey context, because the box itself is drawn among them.
+
+/** Puts a layer on the map or takes it off. True when it had to be added. */
+function setOnMap(layer, on) {
+  const there = map.hasLayer(layer)
+  if (on && !there) { layer.addTo(map); return true }
+  if (!on && there) map.removeLayer(layer)
+  return false
+}
+
 function syncMarkers() {
+  let added = false
+
   routeLayers.forEach(({ layer, type, isLine, slug }) => {
-    const vis = isVisible(type)
-    if (!vis) {
-      layer.setStyle(isLine ? { opacity: 0 } : { opacity: 0, fillOpacity: 0 })
-      return
+    let on = isVisible(type)
+    if (on && searchQuery) {
+      const page = pageBySlug.get(slug)
+      on = page ? isFound(page) : slug.toLowerCase().includes(searchQuery.toLowerCase())
     }
-    if (searchQuery) {
-      const page = allPages.find(p => p.slug === slug)
-      const matches = page ? isFound(page) : slug.toLowerCase().includes(searchQuery.toLowerCase())
-      layer.setStyle(isLine
-        ? { opacity: matches ? 0.35 : 0.07 }
-        : { opacity: matches ? 1 : 0.25, fillOpacity: matches ? 0.8 : 0.15 }
-      )
-      return
-    }
-    layer.setStyle(isLine
-      ? { opacity: 0.35 }
-      : { opacity: 1, fillOpacity: 0.8 }
-    )
+    if (setOnMap(layer, on)) added = true
+    if (on) layer.setStyle(isLine ? { opacity: 0.35 } : { opacity: 1, fillOpacity: 0.8 })
   })
 
   const bounds = selectionActive && selectionRect ? selectionRect.getBounds() : null
-  markerObjects.forEach(({ marker, page: p, baseColor }) => {
-    if (!isVisible(p.type, p.domain)) {
-      marker.setStyle({ opacity: 0, fillOpacity: 0 })
-      return
-    }
-    if (searchQuery && !isFound(p)) {
-      marker.setStyle({ color: '#bbb', fillColor: '#ccc', fillOpacity: 0.15, opacity: 0.25 })
-      return
-    }
+  markerObjects.forEach(({ marker, page: p, baseColor, drawn }) => {
+    // `drawn` is false for a page whose route line stands in for its marker.
+    const on = drawn && isVisible(p.type, p.domain) && (!searchQuery || isFound(p))
+    if (setOnMap(marker, on)) added = true
+    if (!on) return
     if (bounds) {
       const inside = bounds.contains(L.latLng(p.coords[0], p.coords[1]))
       marker.setStyle({
@@ -182,6 +185,21 @@ function syncMarkers() {
       marker.setStyle({ color: baseColor, fillColor: baseColor, fillOpacity: 0.8, opacity: 1 })
     }
   })
+
+  if (added) restack()
+}
+
+// A layer put back on the map lands on top of everything. Left like that, the
+// large district circles would cover the places inside them after one click on the
+// legend. So the order is restored from the bottom up: route lines, then districts,
+// then quarters — places and stops stay above, where a click can reach them.
+function restack() {
+  const back = type => markerObjects.forEach(({ marker, page: p }) => {
+    if (p.type === type && map.hasLayer(marker)) marker.bringToBack()
+  })
+  back('quarter')
+  back('district')
+  routeLayers.forEach(({ layer, isLine }) => { if (isLine && map.hasLayer(layer)) layer.bringToBack() })
 }
 
 function syncMarkerSizes() {
@@ -737,6 +755,9 @@ if (highlightSlug) {
     const { marker, page: p, baseColor } = found
     const baseRadius = markerRadius(p)
     map.setView(p.coords, map.getZoom(), { animate: false })
+    // «Показать на карте» must show the marker even when a legend filter restored
+    // from the last visit has taken its kind off the map.
+    if (found.drawn && !map.hasLayer(marker)) marker.addTo(map)
     marker.setStyle({ radius: baseRadius + 6, weight: 3, color: '#fff', fillColor: baseColor, fillOpacity: 1 })
     highlightedMarker = found
   }
