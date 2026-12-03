@@ -24,6 +24,19 @@ export const QUERY_MIN = 3
 export const QUERY_MAX = 80
 export const RESULT_LIMIT = 50
 
+/**
+ * The switch. Text search is ON unless the environment says `TEXT_SEARCH=off`
+ * (or `false`, `0`). It exists because the index keeps the text of every page in
+ * memory and a small host has little of it: switched off from the host's
+ * dashboard, no index is built — at startup or on a request — every search answers
+ * empty, and the search box goes back to matching names, tags and areas in the
+ * browser.
+ */
+export function textSearchEnabled(): boolean {
+  const env = (process.env.TEXT_SEARCH ?? '').trim().toLowerCase()
+  return !(env === 'off' || env === 'false' || env === '0')
+}
+
 // ── Text ─────────────────────────────────────────────────────────────────────
 
 /**
@@ -248,7 +261,7 @@ export function searchDocs(docs: Doc[], stems: string[], limit = RESULT_LIMIT): 
 
 export async function searchPages(lang: Lang, q: string): Promise<SearchResult> {
   const stems = queryStems(q)
-  if (!stems.length) return { hits: [], more: false }
+  if (!textSearchEnabled() || !stems.length) return { hits: [], more: false }
   return searchDocs((await indexFor(lang)).docs, stems)
 }
 
@@ -259,6 +272,7 @@ export async function searchPages(lang: Lang, q: string): Promise<SearchResult> 
  */
 export async function warmSearch(): Promise<number> {
   let docs = 0
+  if (!textSearchEnabled()) return docs
   for (const lang of ['ru', 'en'] as const) docs += (await indexFor(lang)).docs.length
   return docs
 }

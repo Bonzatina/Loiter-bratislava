@@ -11,7 +11,7 @@ import { renderPage, renderDetailPage, renderAboutPage } from './templates'
 import { wikiPrefix, wikiUrl } from './routes'
 import { notesEnabled, validateNote, sendNote } from './notes'
 import { esc, type NoteState } from './page-detail'
-import { searchPages, warmSearch } from './search'
+import { searchPages, warmSearch, textSearchEnabled } from './search'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ASSETS_ROOT  = path.resolve(__dirname, '../assets')
@@ -194,6 +194,8 @@ app.listen(PORT, () => {
       console.log(`Wiki cache warm: ${pages.length} pages`)
       return warmSearch()
     })
-    .then(docs => console.log(`Search index warm: ${docs} texts`))
+    .then(docs => console.log(textSearchEnabled()
+      ? `Search index warm: ${docs} texts`
+      : 'Text search is off (TEXT_SEARCH): no index built'))
     .catch(err => console.error('[warm]', err))
 })

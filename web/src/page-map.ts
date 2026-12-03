@@ -1,6 +1,7 @@
 import type { WikiPage } from './wiki'
 import { MARKER_COLOR, DOMAIN_COLOR, LEGEND_TYPES, ROUTES, UI_STRINGS } from './constants'
 import { renderHeader, renderHtmlDocument } from './shared'
+import { textSearchEnabled } from './search'
 
 export function renderPage(pages: WikiPage[], lang: 'ru' | 'en' = 'ru'): string {
   return renderHtmlDocument({
@@ -23,7 +24,7 @@ ${renderHeader(undefined, { current: lang })}
 <div id="map"></div>
 
 <div class="search-wrap">
-  <input type="search" id="search-input" placeholder="${UI_STRINGS[lang].searchPlaceholder}" autocomplete="off">
+  <input type="search" id="search-input" placeholder="${textSearchEnabled() ? UI_STRINGS[lang].searchPlaceholder : UI_STRINGS[lang].searchPlaceholderNames}" autocomplete="off">
   <button id="search-clear" aria-label="Clear" style="display:none">✕</button>
 </div>
 
@@ -33,6 +34,7 @@ ${renderHeader(undefined, { current: lang })}
 <script>
   window.DATA = {
     pages: ${JSON.stringify(pages)},
+    textSearch: ${textSearchEnabled()},
     routes: ${JSON.stringify(ROUTES)},
     colors: ${JSON.stringify(MARKER_COLOR)},
     domainColors: ${JSON.stringify(DOMAIN_COLOR)},
