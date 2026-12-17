@@ -1,5 +1,6 @@
 import type { WikiPage } from './wiki'
-import { MARKER_COLOR, DOMAIN_COLOR, LEGEND_TYPES, ROUTES, UI_STRINGS } from './constants'
+import { MARKER_COLOR, DOMAIN_COLOR, LEGEND_TYPES, ROUTES, UI_STRINGS, SPOT_TYPES, TRAVEL_MODE } from './constants'
+import { directionsPrefix } from './routes'
 import { renderHeader, renderHtmlDocument } from './shared'
 import { textSearchEnabled } from './search'
 
@@ -41,7 +42,8 @@ ${renderHeader(undefined, { current: lang })}
     legendTypes: ${JSON.stringify(Object.keys(LEGEND_TYPES))},
     legendColors: ${JSON.stringify(LEGEND_TYPES)},
     lang: ${JSON.stringify(lang)},
-    ui: ${JSON.stringify(UI_STRINGS[lang])}
+    ui: ${JSON.stringify(UI_STRINGS[lang])},
+    directions: ${JSON.stringify({ prefix: directionsPrefix(TRAVEL_MODE), types: SPOT_TYPES })}
   }
 </script>
 <script src="/scripts/map.js"></script>`,

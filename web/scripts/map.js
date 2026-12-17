@@ -1,4 +1,4 @@
-const { pages: allPages, routes, colors, domainColors, legendTypes, legendColors, lang, ui } = window.DATA
+const { pages: allPages, routes, colors, domainColors, legendTypes, legendColors, lang, ui, directions } = window.DATA
 
 // District pages carry no coordinates of their own — their marker sits at the
 // centroid of the places belonging to the district (place.district === district.slug).
@@ -72,6 +72,21 @@ function markerRadius(p) {
   return 8.8
 }
 
+// «Маршрут» in a popup: out to Google Maps, from wherever the reader is to this
+// point. The link carries the point only — Google finds the reader itself, so no
+// position of theirs passes through this page. The address and the page types that
+// get the link both come from the server (routes.ts, constants.ts).
+function directionsLink(coords) {
+  return `<a href="${directions.prefix}${encodeURIComponent(coords[0] + ',' + coords[1])}"` +
+    ` target="_blank" rel="noopener noreferrer" title="${ui.directionsTitle}">${ui.directions} ↗</a>`
+}
+
+// The foot of a popup: «Открыть» at the left edge and «Маршрут» at the right, apart
+// enough that a thumb aiming at one does not land on the other.
+function popupLinks(openLink, coords) {
+  return `<span class="popup-links">${openLink}${coords ? directionsLink(coords) : ''}</span>`
+}
+
 const routeLayers = []
 
 routes.forEach(r => {
@@ -89,9 +104,9 @@ routes.forEach(r => {
     const start = r.points[0]
     const end   = r.points[r.points.length - 1]
     const m1 = L.circleMarker(start, opts).addTo(map)
-      .bindPopup(`<strong>${r.slug}</strong><br><small>${ui.startStation}</small><br><a href="${wikiBase}/${encodeURIComponent(r.slug)}">${ui.open}</a>`)
+      .bindPopup(`<strong>${r.slug}</strong><br><small>${ui.startStation}</small>${popupLinks(`<a href="${wikiBase}/${encodeURIComponent(r.slug)}">${ui.open}</a>`, start)}`)
     const m2 = L.circleMarker(end, opts).addTo(map)
-      .bindPopup(`<strong>${r.slug}</strong><br><small>${ui.terminus}: ${r.terminus}</small><br><a href="${wikiBase}/${encodeURIComponent(r.slug)}">${ui.open}</a>`)
+      .bindPopup(`<strong>${r.slug}</strong><br><small>${ui.terminus}: ${r.terminus}</small>${popupLinks(`<a href="${wikiBase}/${encodeURIComponent(r.slug)}">${ui.open}</a>`, end)}`)
     routeLayers.push({ layer: m1, type: r.type, isLine: false, slug: r.slug })
     routeLayers.push({ layer: m2, type: r.type, isLine: false, slug: r.slug })
   }
@@ -102,7 +117,7 @@ routes.forEach(r => {
     const opts = { radius: placeRadius(map.getZoom()), color, fillColor: color, fillOpacity: 0.8, weight: 1.5 }
     r.points.forEach(pt => {
       const popup = page
-        ? `<strong>${pageTitle(page)}</strong><br><small>ferry</small><br><a href="${wikiBase}/${encodeURIComponent(page.slug)}">${ui.open}</a>`
+        ? `<strong>${pageTitle(page)}</strong><br><small>ferry</small>${popupLinks(`<a href="${wikiBase}/${encodeURIComponent(page.slug)}">${ui.open}</a>`, pt)}`
         : `<strong>${r.slug}</strong><br><small>${ui.terminus}: ${r.terminus}</small>`
       const m = L.circleMarker(pt, opts).addTo(map).bindPopup(popup)
       routeLayers.push({ layer: m, type: r.type, isLine: false, slug: r.slug })
@@ -130,8 +145,11 @@ const markerObjects = mappable.map(p => {
   .addTo(map)
   .bindPopup(
     `<strong>${pageTitle(p)}</strong><br>` +
-    `<small>${p.type}${p.quarter ? ' · ' + p.quarter : ''}</small><br>` +
-    `<a href="${wikiBase}/${encodeURIComponent(p.slug)}">${ui.open}</a>`
+    `<small>${p.type}${p.quarter ? ' · ' + p.quarter : ''}</small>` +
+    popupLinks(
+      `<a href="${wikiBase}/${encodeURIComponent(p.slug)}">${ui.open}</a>`,
+      directions.types.includes(p.type) ? p.coords : null,
+    )
   )
   return { marker, page: p, baseColor: color, drawn: true }
 })

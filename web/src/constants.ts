@@ -28,6 +28,16 @@ export const LEGEND_TYPES: Record<string, string> = {
   lookout:  '#c49a2a',
 }
 
+// «Маршрут» — see routes.ts. A city is walked, so Google Maps is asked for a walk.
+export const TRAVEL_MODE: 'walking' | null = 'walking'
+
+/**
+ * The page types that stand at one spot. Such a page gets a «Рядом» list and a
+ * «Маршрут» link. A district may carry coordinates for its marker, but "near the
+ * district" names nothing a reader could walk from or to.
+ */
+export const SPOT_TYPES: readonly string[] = ['place', 'quarter']
+
 export const UI_STRINGS = {
   ru: {
     open:            'Открыть →',
@@ -59,6 +69,9 @@ export const UI_STRINGS = {
     helpEsc:         '— сбросить.',
     backToMap:           '← Карта',
     showOnMap:           'Показать на карте →',
+    // «Маршрут» уводит с сайта — в Google Карты; стрелка ↗ и подсказка говорят об этом.
+    directions:          'Маршрут',
+    directionsTitle:     'Маршрут от вас до этого места — откроется в Google Картах',
     searchPlaceholder:   'Поиск по названию и тексту…',
     searchPlaceholderNames: 'Поиск по названию…',
     inText:              'В тексте',
@@ -123,6 +136,8 @@ export const UI_STRINGS = {
     helpEsc:         '— clear.',
     backToMap:           '← Map',
     showOnMap:           'Show on map →',
+    directions:          'Directions',
+    directionsTitle:     'Directions from where you are — opens in Google Maps',
     searchPlaceholder:   'Search names and text…',
     searchPlaceholderNames: 'Search names…',
     inText:              'In the text',

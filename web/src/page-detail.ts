@@ -1,7 +1,7 @@
 import type { WikiPage } from './wiki'
 import { renderHeader, renderHtmlDocument, type LangConfig } from './shared'
-import { homeUrl, mapHighlightUrl, wikiUrl } from './routes'
-import { UI_STRINGS, MARKER_COLOR, DOMAIN_COLOR } from './constants'
+import { homeUrl, mapHighlightUrl, wikiUrl, directionsUrl } from './routes'
+import { UI_STRINGS, MARKER_COLOR, DOMAIN_COLOR, SPOT_TYPES, TRAVEL_MODE } from './constants'
 import { nearest, formatDistance } from './nearby'
 import { notesEnabled, stamp, notesContact, NOTE_MAX, type NoteErrorCode, type NoteValues } from './notes'
 
@@ -115,13 +115,25 @@ function placeBadge(value: string, target: WikiPage | undefined, lang: 'ru' | 'e
   return `<a class="badge badge-link" href="${wikiUrl(target.slug, lang)}">${esc(pageTitle(target, lang))}</a>`
 }
 
+// ── Маршрут ──────────────────────────────────────────────────────────────────
+// A link out to Google Maps, from wherever the reader is to this object — see
+// routes.ts. A plain link: no script, no request of ours, and `noreferrer` so
+// Google is not told which page the reader left. `compact` is the form for a
+// «Рядом» row, where the word gives way to the arrow on a narrow screen.
+
+function directionsLink(coords: [number, number], lang: 'ru' | 'en', compact = false): string {
+  const ui = UI_STRINGS[lang]
+  return `<a class="${compact ? 'nearby-route' : 'directions'}" href="${esc(directionsUrl(coords, TRAVEL_MODE))}"` +
+    ` target="_blank" rel="noopener noreferrer" title="${ui.directionsTitle}"` +
+    `${compact ? ` aria-label="${ui.directions}"` : ''}><span>${ui.directions}</span> ↗</a>`
+}
+
 // ── Рядом ────────────────────────────────────────────────────────────────────
 // The nearest objects, each with the dot it has on the map and its distance.
 // Rendered on the server from the page list already in memory, so it costs no
 // request and works without JavaScript. See nearby.ts for the rules.
 
-/** Page types «Рядом» is shown on, and the types it chooses from. */
-const NEARBY_ON: readonly string[] = ['place', 'quarter']
+/** Page types «Рядом» chooses from. The pages it is shown on are SPOT_TYPES. */
 const NEARBY_TYPES: readonly string[] = ['place']
 
 /** The colour scripts/map.js gives the page's marker. */
@@ -135,14 +147,15 @@ function markerColor(p: WikiPage): string {
 }
 
 function renderNearby(page: WikiPage, pages: WikiPage[], lang: 'ru' | 'en'): string {
-  if (!NEARBY_ON.includes(page.type)) return ''
+  if (!SPOT_TYPES.includes(page.type)) return ''
   const around = nearest(page, pages, NEARBY_TYPES)
   if (!around.length) return ''
   const ui = UI_STRINGS[lang]
   const items = around.map(({ page: p, km }) =>
     `<li><span class="nearby-dot" style="background:${markerColor(p)}"></span>` +
     `<a href="${wikiUrl(p.slug, lang)}">${esc(pageTitle(p, lang))}</a>` +
-    `<span class="nearby-dist">${formatDistance(km, lang)}</span></li>`,
+    `<span class="nearby-dist">${formatDistance(km, lang)}</span>` +
+    `${directionsLink(p.coords!, lang, true)}</li>`,
   ).join('\n        ')
   return `<section class="nearby">
       <h2>${ui.nearby}</h2>
@@ -175,6 +188,7 @@ export function renderDetailPage(
   const ui     = UI_STRINGS[nav]
   const backHref = homeUrl(nav)
   const mapHref  = page.coords ? mapHighlightUrl(page.slug, nav) : undefined
+  const routeLink = page.coords && SPOT_TYPES.includes(page.type) ? directionsLink(page.coords, nav) : ''
 
   return renderHtmlDocument({
     lang:   langConfig.current,
@@ -185,6 +199,7 @@ export function renderDetailPage(
     <div class="page-nav">
       <a class="back" href="${backHref}">${ui.backToMap}</a>
       ${mapHref ? `<a class="show-on-map" href="${mapHref}">${ui.showOnMap}</a>` : ''}
+      ${routeLink}
     </div>
     <h1>${displayTitle}</h1>
     <div class="meta">${meta}</div>
