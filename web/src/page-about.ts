@@ -74,6 +74,7 @@ export function renderAboutPage(lang: 'ru' | 'en' = 'ru'): string {
     'vypadni.sk':         'Slovak trip-ideas portal',
     'dubravka.sk':        'Official website of the Dúbravka borough',
     'bratislava.dnes24.sk': 'Bratislava news portal',
+    'bratislavak.sk':     'Bratislava regional news site',
     'mileticka.com':      'Miletičova market website',
     'mileticka.sk':       'Salesian parish on Miletičova',
     'sustava.sk':         'Solar system model in Bratislava',
@@ -142,6 +143,7 @@ export function renderAboutPage(lang: 'ru' | 'en' = 'ru'): string {
     'vypadni.sk':         'Портал идей для прогулок по Словакии',
     'dubravka.sk':        'Официальный сайт городской части Дубравка',
     'bratislava.dnes24.sk': 'Новостной портал Братиславы',
+    'bratislavak.sk':     'Региональное новостное издание Братиславы',
     'mileticka.com':      'Сайт рынка Милетичова',
     'mileticka.sk':       'Салезианский приход на Милетичовой',
     'sustava.sk':         'Модель Солнечной системы в Братиславе',
@@ -242,6 +244,7 @@ export function renderAboutPage(lang: 'ru' | 'en' = 'ru'): string {
     ${src('vypadni.sk')}
     ${src('dubravka.sk')}
     ${src('bratislava.dnes24.sk')}
+    ${src('bratislavak.sk')}
     ${src('mileticka.com')}
     ${src('mileticka.sk')}
     ${src('sustava.sk')}

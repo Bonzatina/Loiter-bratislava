@@ -14,6 +14,7 @@
 
 | Слаг | URL | Описание |
 |---|---|---|
+| `umelka-bratislavak-2026` | https://www.bratislavak.sk/clanky/16875/video-umelka-v-bratislave-oslavuje-100-rokov-pridte-sa-pozriet-co-v-nej-prave-otvorili | Bratislavak: «Умелке» 100 лет |
 | `christian-ludwig-skwiki-2026` | https://sk.wikipedia.org/wiki/Christian_Ludwig | Словацкая Википедия: архитектор Кристиан Людвиг (1901–1967) |
 | `attersee-bratislavskenoviny-2020` | https://www.bratislavskenoviny.sk/historia/24845-bratislava-zabuda-na-svojich-rodakov | Bratislavské noviny: «Братислава забывает своих земляков» |
 | `manderlak-register-architektury-2026` | https://register-architektury.sk/en/objekt/202-manderla-apartment-and-commercial-block | Register architektúry: Манделак |
@@ -303,6 +304,7 @@
 | `nova-budova-snd-bratislavaden-2026` | https://bratislavaden.sk/slovenske-narodne-divadlo-v-bratislave-pozna-kazdy-no-tieto-zaujimavosti-ste-o-novej-budove-mozno-nevedeli/ | Bratislavaden: новое здание СНТ — конкурс, стройка, цифры и художественные элементы |
 | `hlavne-namestie-bratislavaden-2026` | https://bratislavaden.sk/hlavne-namestie-v-bratislave-ukryva-pribehy-ktore-by-ste-necakali-najskor-popravy-potom-skryty-striptizovy-klub/ | Bratislavaden: Главная площадь — торг, фонтан Роланда, сквер 1884 года, ночная жизнь 1960-х |
 | `obchodna-hurbanovo-bratislavaden-2026` | https://bratislavaden.sk/obchodna-ulica-a-hurbanovo-namestie-kedysi-vyzerali-uplne-inak-co-vsetko-ste-tu-pred-sto-rokmi-mohli-najst/ | Bratislavaden: Обходна и Гурбанова площадь сто лет назад — Шёндорф, винарня «Шмидт-Гансль», приход Бати |
+| `sochy-pribehy-bratislavaden-2026` | https://bratislavaden.sk/bratislava-ukryva-zaujimave-pribehy-soch-niektore-zmizli-z-ulic-jednu-dokonca-schovali-v-debnach-so-slamou/ | Bratislavaden: судьбы памятников Гуммелю, Петёфи, Гвездославу и Штефанику у театра и Редуты |
 | `dom-sluzby-bata-skwiki-2026` | https://sk.wikipedia.org/wiki/Dom_služieb_Baťa_(Bratislava) | Словацкая Википедия: Дом услуг «Батя» — Карфик, 1931, перестройки, продажа Европарламенту |
 | `roller-romanfecikgallery-2026` | https://romanfecikgallery.sk/kategoria-produktu/peter-roller/ | Galéria Romana Fecika: Петер Роллер — биография, образование, премии, выставки, работы |
 | `roller-petrogramy-webumenia-2026` | https://www.webumenia.sk/en/dielo/SVK:TMP.1133 | Web umenia: «Петрограммы» Роллера (2023) в собрании SNG — описание проекта |
